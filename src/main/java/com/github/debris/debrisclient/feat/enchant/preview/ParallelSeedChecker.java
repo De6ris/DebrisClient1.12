@@ -2,8 +2,6 @@ package com.github.debris.debrisclient.feat.enchant.preview;
 
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
 
 import java.util.Random;
 import java.util.concurrent.CancellationException;
@@ -30,12 +28,12 @@ public class ParallelSeedChecker {
         }
     }
 
-    public CompletableFuture<Void> upload(World world, BlockPos position, ItemStack stack, EnchantingTableData data, int power, int medium, IntList potentials) {
-        this.future = CompletableFuture.runAsync(() -> iterateParallel(world, position, stack, data, power, medium, potentials));
+    public CompletableFuture<Void> upload(EnchantingTableContext context, ItemStack stack, EnchantingTableData data, int medium, IntList potentials) {
+        this.future = CompletableFuture.runAsync(() -> iterateParallel(context, stack, data, medium, potentials));
         return this.future;
     }
 
-    private void iterateParallel(World world, BlockPos position, ItemStack stack, EnchantingTableData data, int power, int medium, IntList potentials) {
+    private void iterateParallel(EnchantingTableContext context, ItemStack stack, EnchantingTableData data, int medium, IntList potentials) {
         try {
             this.progress.set(0);
             IntStream.range(0, 65536)
@@ -44,7 +42,7 @@ public class ParallelSeedChecker {
                         Random rand = new Random();
                         for (int low = 0; low < 16; low++) {
                             int xpSeed = high << 16 | medium | low;
-                            if (XpSeedCracker.matches(world, position, data, stack, rand, power, xpSeed)) {
+                            if (XpSeedCracker.matches(context, data, stack, rand, xpSeed)) {
                                 potentials.add(xpSeed);
                             }
                         }

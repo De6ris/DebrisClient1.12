@@ -80,6 +80,8 @@ public class InventoryTweaks {
     }
 
     public static boolean tryPutAway() {
+        if (InventoryUtil.isHoldingItem()) return false;
+
         Optional<ContainerSection> optional = SectionHandler.getSectionMouseOver();
         if (!optional.isPresent()) return false;
         ContainerSection section = optional.get();

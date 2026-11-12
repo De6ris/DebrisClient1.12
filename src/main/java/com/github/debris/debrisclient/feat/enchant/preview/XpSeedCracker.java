@@ -3,6 +3,7 @@ package com.github.debris.debrisclient.feat.enchant.preview;
 import com.github.debris.debrisclient.ModReference;
 import com.github.debris.debrisclient.Platform;
 import com.github.debris.debrisclient.config.DCConfig;
+import com.github.debris.debrisclient.unsafe.mod.EnchantmentControlAccess;
 import com.github.debris.debrisclient.unsafe.mod.SoManyEnchantmentsAccess;
 import com.github.debris.debrisclient.util.RayTraceUtil;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
@@ -20,6 +21,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.ModContainer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -34,8 +37,7 @@ public class XpSeedCracker {
 
     private boolean local = false;
 
-    private World world = null;
-    private BlockPos position = BlockPos.ORIGIN;
+    private EnchantingTableContext context = EnchantingTableContext.EMPTY;
 
     private EnchantingTableData data;
 
@@ -96,14 +98,14 @@ public class XpSeedCracker {
         }
 
         this.local = Platform.isSinglePlayer();
-        this.world = world;
         int power = POWER_NOT_AVAILABLE;
         Minecraft client = Minecraft.getMinecraft();
         BlockPos blockPos = RayTraceUtil.getBlockPos(client);
         if (blockPos != null && client.world.getBlockState(blockPos).getBlock() == Blocks.ENCHANTING_TABLE) {
-            this.position = blockPos;
             power = getPower(world, blockPos);
         }
+
+        this.context = new EnchantingTableContext(world, client.player, blockPos, power);
 
         this.previousMedium = this.medium;
         int packetXpSeed = container.xpSeed;
@@ -112,23 +114,24 @@ public class XpSeedCracker {
         }
         this.medium = packetXpSeed & 0x0000FFF0;
 
+
         if (power != POWER_NOT_AVAILABLE) {
-            this.crack(stack, power);
+            this.crack(stack);
         }
     }
 
-    private void crack(ItemStack stack, int power) {
+    private void crack(ItemStack stack) {
         if (state == CrackingState.CRACKING) {
             this.parallelChecker.maybeCancel();
         }
 
         if (this.medium == this.previousMedium) {
             if (state == CrackingState.MULTICHOICE) {
-                this.candidates.removeIf(xpSeed -> !matches(stack, power, xpSeed));
+                this.candidates.removeIf(xpSeed -> !matches(stack, xpSeed));
                 this.updateState();
                 return;
             }
-            if (state == CrackingState.CRACKED && matches(stack, power, this.getSeed())) {
+            if (state == CrackingState.CRACKED && matches(stack, this.getSeed())) {
                 return;// keep the state
             }
         }
@@ -139,7 +142,7 @@ public class XpSeedCracker {
         if (this.local) {
             for (int low = 0; low < 16; low++) {
                 int xpSeed = this.localHigher | medium | low;
-                if (matches(stack, power, xpSeed)) {
+                if (matches(stack, xpSeed)) {
                     potentials.add(xpSeed);
                 }
             }
@@ -149,21 +152,21 @@ public class XpSeedCracker {
 
         if (DCConfig.EnchantPreviewParallel.getBooleanValue()) {
             this.setState(CrackingState.CRACKING);
-            this.parallelChecker.upload(world, position, stack.copy(), data, power, medium, IntLists.synchronize(potentials)).thenRun(this::updateState);
+            this.parallelChecker.upload(context, stack.copy(), data, medium, IntLists.synchronize(potentials)).thenRun(this::updateState);
             return;
         }
 
-        this.iterateSerial(world, position, stack, data, power, medium, potentials);
+        this.iterateSerial(context, stack, data, medium, potentials);
         this.updateState();
     }
 
-    private void iterateSerial(World world, BlockPos position, ItemStack stack, EnchantingTableData data, int power, int medium, IntList potentials) {
+    private void iterateSerial(EnchantingTableContext context, ItemStack stack, EnchantingTableData data, int medium, IntList potentials) {
         Random rand = this.rand;
 
         for (int high = 0; high < 65536; high++) {
             for (int low = 0; low < 16; low++) {
                 int xpSeed = high << 16 | medium | low;
-                if (matches(world, position, data, stack, rand, power, xpSeed)) {
+                if (matches(context, data, stack, rand, xpSeed)) {
                     potentials.add(xpSeed);
                 }
             }
@@ -206,11 +209,15 @@ public class XpSeedCracker {
         return (int) power;
     }
 
-    private boolean matches(ItemStack stack, int power, int xpSeed) {
-        return matches(world, position, this.data, stack, this.rand, power, xpSeed);
+    private boolean matches(ItemStack stack, int xpSeed) {
+        return matches(this.context, this.data, stack, this.rand, xpSeed);
     }
 
-    public static boolean matches(World world, BlockPos position, EnchantingTableData data, ItemStack stack, Random rand, int power, int xpSeed) {
+    public static boolean matches(EnchantingTableContext context, EnchantingTableData data, ItemStack stack, Random rand, int xpSeed) {
+        World world = context.world;
+        BlockPos position = context.position;
+        int power = context.power;
+
         int[] enchantLevel = data.enchantLevel;
         int[] clueId = data.clueId;
         int[] clueLevel = data.clueLevel;
@@ -231,7 +238,7 @@ public class XpSeedCracker {
         for (int slot = 0; slot < 3; ++slot) {
             int level = enchantLevel[slot];
             if (level > 0) {
-                List<EnchantmentData> list = getEnchantmentList(rand, stack, slot, level, xpSeed);// here the rand is set seed again
+                List<EnchantmentData> list = wrapGetEnchantmentList(context, rand, stack, slot, level, xpSeed);// here the rand is set seed again
                 if (!list.isEmpty()) {
                     EnchantmentData clue = list.get(rand.nextInt(list.size()));
                     if (Enchantment.getEnchantmentID(clue.enchantment) != clueId[slot] || clue.enchantmentLevel != clueLevel[slot]) {
@@ -246,16 +253,30 @@ public class XpSeedCracker {
     }
 
     public List<EnchantmentData> getEnchantmentList(ItemStack stack, int enchantSlot, int level) {
-        return getEnchantmentList(this.rand, stack, enchantSlot, level, this.getSeed());
+        return wrapGetEnchantmentList(this.context, this.rand, stack, enchantSlot, level, this.getSeed());
+    }
+
+    public static List<EnchantmentData> wrapGetEnchantmentList(EnchantingTableContext context, Random rand, ItemStack stack, int enchantSlot, int level, int seed) {
+        if (ModReference.hasMod(ModReference.SO_MANY_ENCHANTMENTS)) {
+            SoManyEnchantmentsAccess.setThreadLocals(context.player);
+        }
+
+        if (isEnchantmentControl_1301()) {
+            EnchantmentControlAccess.setContext(context.world, context.player, enchantSlot + 1, context.position);
+        }
+
+        List<EnchantmentData> list = getEnchantmentList(rand, stack, enchantSlot, level, seed);
+
+        if (isEnchantmentControl_1301()) {
+            list = EnchantmentControlAccess.reroll(stack, list);
+        }
+
+        return list;
     }
 
     @NotNull
     public static List<EnchantmentData> getEnchantmentList(Random rand, ItemStack stack, int enchantSlot, int level, int seed) {
         rand.setSeed(seed + enchantSlot);
-
-        if (ModReference.hasMod(ModReference.SO_MANY_ENCHANTMENTS)) {
-            SoManyEnchantmentsAccess.setThreadLocals(Minecraft.getMinecraft().player);
-        }
 
         List<EnchantmentData> list = EnchantmentHelper.buildEnchantmentList(rand, stack, level, false);
 
@@ -264,5 +285,20 @@ public class XpSeedCracker {
         }
 
         return list;
+    }
+
+    private static Boolean EC_1301 = null;
+
+    private static boolean isEnchantmentControl_1301() {
+        if (EC_1301 != null) return EC_1301;
+
+        ModContainer modContainer = Loader.instance().getIndexedModList().get(ModReference.ENCHANTMENT_CONTROL);
+        if (modContainer == null) {
+            EC_1301 = false;
+        } else {
+            EC_1301 = modContainer.getVersion().equals("1.3.0.1");
+        }
+
+        return EC_1301;
     }
 }
