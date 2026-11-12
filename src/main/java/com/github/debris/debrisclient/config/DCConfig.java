@@ -98,10 +98,10 @@ public class DCConfig extends ConfigHandlerImpl {
     public static final List<IConfigBase> LIST;
 
     public static final ConfigStringList IMBlockerWhiteList = ofStringList("输入法修复白名单", BUILT_IN_SCREENS, "在这些GUI中不会禁用输入法\n建议用按键添加而不是手动编辑");
-    public static final ConfigStringList CullEntityList = ofStringList("剔除实体渲染列表", ImmutableList.of(), "见EntityTypes\n可通过waila查看");
+    public static final ConfigStringList CullEntityList = ofStringList("剔除实体渲染列表", ImmutableList.of(), "可对实体使用/dcglow添加");
     public static final ConfigStringList MuteSoundList = ofStringList("静音音效列表", ImmutableList.of(), "见SoundEvents");
     public static final ConfigStringList CullParticleList = ofStringList("剔除粒子列表", ImmutableList.of(), "见ParticleTypes");
-    public static final ConfigStringList GlowEntityList = ofStringList("发光实体列表", ImmutableList.of(), "见EntityTypes\n可通过waila查看");
+    public static final ConfigStringList GlowEntityList = ofStringList("发光实体列表", ImmutableList.of(), "可对实体使用/dcglow添加");
 
 
     public static final List<ConfigHotkey> HOTKEY;
@@ -177,6 +177,8 @@ public class DCConfig extends ConfigHandlerImpl {
     public static final ConfigBoolean BlightMobGlowing = ofBoolean("瘟疫生物发光", false, "Scaling Health");
     @RequiresMod(ModReference.ARTIFACTS)
     public static final ConfigBoolean MimicGlowing = ofBoolean("宝箱怪发光", false, "Artifacts");
+    @RequiresMod(ModReference.SRPARASITES)
+    public static final ConfigBoolean ParasitesGlowing = ofBoolean("寄生虫发光", false);
 
     static {
         VALUE = ImmutableList.of(
@@ -266,7 +268,8 @@ public class DCConfig extends ConfigHandlerImpl {
                 StoneLingGlowing,
                 SpectreGlowing,
                 BlightMobGlowing,
-                MimicGlowing
+                MimicGlowing,
+                ParasitesGlowing
         );
         Instance.load();
     }

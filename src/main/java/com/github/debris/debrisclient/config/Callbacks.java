@@ -58,6 +58,9 @@ public class Callbacks {
         DCConfig.FastSearch.getKeybind().setCallback((action, key) -> SearchTweaks.searchHovered(client));
         DCConfig.ClearSearch.getKeybind().setCallback((action, key) -> SearchTweaks.clear(client));
 
+        DCConfig.CullEntityList.setValueChangeCallback(EntityCulling::onListChange);
+        DCConfig.GlowEntityList.setValueChangeCallback(EntityGlowing::onListChange);
+
         DCConfig.DebugKey.getKeybind().setCallback((action, key) -> MiscFeat.debug(client));
 
         initInventory(client);

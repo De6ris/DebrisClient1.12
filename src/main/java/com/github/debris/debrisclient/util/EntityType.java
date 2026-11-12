@@ -20,4 +20,10 @@ public class EntityType {
         if (type == null) return false;
         return type.equals(id);
     }
+
+    public static boolean matchesNamespace(Entity entity, String namespace) {
+        ResourceLocation type = getType(entity);
+        if (type == null) return false;
+        return type.getNamespace().equals(namespace);
+    }
 }

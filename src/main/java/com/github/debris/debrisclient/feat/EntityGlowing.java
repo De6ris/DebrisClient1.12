@@ -4,7 +4,9 @@ import com.github.debris.debrisclient.ModReference;
 import com.github.debris.debrisclient.config.DCConfig;
 import com.github.debris.debrisclient.unsafe.mod.*;
 import com.github.debris.debrisclient.util.EntityType;
+import com.github.debris.debrisclient.util.IdentifierFilter;
 import fi.dy.masa.malilib.config.options.ConfigBoolean;
+import fi.dy.masa.malilib.config.options.ConfigStringList;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityElderGuardian;
@@ -19,17 +21,21 @@ import java.util.function.Predicate;
 public class EntityGlowing {
     private static final List<Predicate<Entity>> ENTRIES = new ArrayList<>();
 
+    private static IdentifierFilter ListFilter = IdentifierFilter.compile(DCConfig.GlowEntityList.getStrings());
+
+    public static void onListChange(ConfigStringList list) {
+        ListFilter = IdentifierFilter.compile(list.getStrings());
+    }
+
     public static boolean shouldGlow(Entity entity) {
         if (DCConfig.AllEntitiesGlowing.getBooleanValue()) return true;
         return ENTRIES.stream().anyMatch(x -> x.test(entity));
     }
 
     private static boolean isInList(Entity entity) {
-        List<String> list = DCConfig.GlowEntityList.getStrings();
-        if (list.isEmpty()) return false;
         ResourceLocation type = EntityType.getType(entity);
         if (type == null) return false;
-        return list.contains(type.toString());
+        return ListFilter.matches(type);
     }
 
     @SuppressWarnings("RedundantIfStatement")
@@ -70,5 +76,6 @@ public class EntityGlowing {
         register(DCConfig.SpectreGlowing, ModReference.CHARM, CharmAccess::isSpectre);
         register(DCConfig.BlightMobGlowing, ModReference.SCALING_HEALTH, ScalingHealthAccess::isBlight);
         register(DCConfig.MimicGlowing, ModReference.ARTIFACTS, entity -> EntityType.matches(entity, EntityType.MIMIC));
+        register(DCConfig.ParasitesGlowing, ModReference.SRPARASITES, entity -> EntityType.matchesNamespace(entity, ModReference.SRPARASITES));
     }
 }

@@ -1,13 +1,20 @@
 package com.github.debris.debrisclient.feat;
 
 import com.github.debris.debrisclient.config.DCConfig;
+import com.github.debris.debrisclient.util.EntityType;
+import com.github.debris.debrisclient.util.IdentifierFilter;
+import fi.dy.masa.malilib.config.options.ConfigStringList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityList;
-
-import java.util.List;
+import net.minecraft.util.ResourceLocation;
 
 public class EntityCulling {
+    private static IdentifierFilter ListFilter = IdentifierFilter.compile(DCConfig.CullEntityList.getStrings());
+
+    public static void onListChange(ConfigStringList list) {
+        ListFilter = IdentifierFilter.compile(list.getStrings());
+    }
+
     /**
      * Changes the behavior of EntityCulling mod
      */
@@ -22,19 +29,12 @@ public class EntityCulling {
     /**
      * My culling
      */
-    @SuppressWarnings("RedundantIfStatement")
     public static boolean shouldCullEntity(Entity entity) {
         if (DCConfig.CullRidingEntity.getBooleanValue() && Minecraft.getMinecraft().player.getRidingEntity() == entity)
             return true;
 
-        List<String> list = DCConfig.CullEntityList.getStrings();
-        if (list.isEmpty()) return false;
-
-        String entityString = EntityList.getEntityString(entity);
-        if (entityString == null) return false;
-
-        if (list.stream().anyMatch(entityString::contains)) return true;
-
-        return false;
+        ResourceLocation type = EntityType.getType(entity);
+        if (type == null) return false;
+        return ListFilter.matches(type);
     }
 }
