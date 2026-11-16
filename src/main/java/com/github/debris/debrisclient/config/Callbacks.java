@@ -60,10 +60,13 @@ public class Callbacks {
 
         DCConfig.CullEntityList.setValueChangeCallback(EntityCulling::onListChange);
         DCConfig.GlowEntityList.setValueChangeCallback(EntityGlowing::onListChange);
+        DCConfig.DebugFlagList.setValueChangeCallback(DebugFlag::onListChange);
 
         DCConfig.DebugKey.getKeybind().setCallback((action, key) -> MiscFeat.debug(client));
 
         initInventory(client);
+
+        afterInitialConfigLoad(client);
     }
 
     private static void initInventory(Minecraft client) {
@@ -102,5 +105,9 @@ public class Callbacks {
             if (Predicates.notInGuiContainer(client)) return false;
             return InventoryTweaks.tryThrowSection();
         });
+    }
+
+    private static void afterInitialConfigLoad(Minecraft client) {
+        DebugFlag.onListChange(DCConfig.DebugFlagList);
     }
 }

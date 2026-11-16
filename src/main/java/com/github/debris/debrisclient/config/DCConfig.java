@@ -6,6 +6,7 @@ import com.github.debris.debrisclient.config.api.MatchType;
 import com.github.debris.debrisclient.config.api.RequiresMod;
 import com.github.debris.debrisclient.config.options.ConfigEnum;
 import com.github.debris.debrisclient.feat.BreakingCooldownMode;
+import com.github.debris.debrisclient.feat.DebugFlag;
 import com.github.debris.debrisclient.feat.QualityLevel;
 import com.google.common.collect.ImmutableList;
 import fi.dy.masa.malilib.config.options.*;
@@ -89,7 +90,6 @@ public class DCConfig extends ConfigHandlerImpl {
     @RequiresMod(ModReference.SALUTATION)
     public static final ConfigBoolean SalutationClientCommandsCompat = ofBoolean("salutation兼容客户端指令", true);
 
-    public static final ConfigBoolean StrictMode = ofBoolean("严格模式");
     public static final ConfigBoolean Debug = ofBoolean("调试");
     public static final ConfigInteger DebugX = ofInteger("调试X", 0, -200, 200);
     public static final ConfigInteger DebugY = ofInteger("调试Y", 0, -150, 150);
@@ -102,6 +102,7 @@ public class DCConfig extends ConfigHandlerImpl {
     public static final ConfigStringList MuteSoundList = ofStringList("静音音效列表", ImmutableList.of(), "见SoundEvents");
     public static final ConfigStringList CullParticleList = ofStringList("剔除粒子列表", ImmutableList.of(), "见ParticleTypes");
     public static final ConfigStringList GlowEntityList = ofStringList("发光实体列表", ImmutableList.of(), "可对实体使用/dcglow添加");
+    public static final ConfigStringList DebugFlagList = ofStringList("调试标记列表", ImmutableList.copyOf(DebugFlag.FLAG_NAME_MAP.keySet()), "默认关, 删去即为启用");
 
 
     public static final List<ConfigHotkey> HOTKEY;
@@ -208,7 +209,6 @@ public class DCConfig extends ConfigHandlerImpl {
                 XaeroTranslateBiome,
                 RefillBaublesIgnoreNBT,
                 SalutationClientCommandsCompat,
-                StrictMode,
                 Debug,
                 DebugX,
                 DebugY
@@ -218,7 +218,8 @@ public class DCConfig extends ConfigHandlerImpl {
                 CullEntityList,
                 MuteSoundList,
                 CullParticleList,
-                GlowEntityList
+                GlowEntityList,
+                DebugFlagList
         );
         HOTKEY = ImmutableList.of(
                 OpenConfigScreen,

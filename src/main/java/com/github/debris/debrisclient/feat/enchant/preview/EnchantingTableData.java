@@ -3,6 +3,8 @@ package com.github.debris.debrisclient.feat.enchant.preview;
 import java.util.Arrays;
 
 public class EnchantingTableData {
+    public static final EnchantingTableData EMPTY = new EnchantingTableData(new int[3], new int[3], new int[3]);
+
     int[] enchantLevel;
     int[] clueId;
     int[] clueLevel;

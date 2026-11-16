@@ -22,7 +22,7 @@ public class AutoPickUp {
 
     public static void run(Minecraft client) {
         EntityPlayerSP player = client.player;
-        if (DCConfig.StrictMode.getBooleanValue()) {
+        if (DebugFlag.AUTO_PICK_UP_STRICT_MODE.isEnabled()) {
             MovementInput movementInput = player.movementInput;
             if (movementInput.moveForward != 0 || movementInput.moveStrafe != 0) return;// avoid jitter
         }

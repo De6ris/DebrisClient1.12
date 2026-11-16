@@ -1,6 +1,6 @@
 package com.github.debris.debrisclient.inventory.section;
 
-import com.github.debris.debrisclient.config.DCConfig;
+import com.github.debris.debrisclient.feat.DebugFlag;
 import com.github.debris.debrisclient.util.ForgeSlotHelper;
 import com.github.debris.debrisclient.util.InventoryUtil;
 import fi.dy.masa.malilib.util.GuiUtils;
@@ -71,7 +71,9 @@ public class SectionHandler {
     private void handleUnidentified(ContainerSection section) {
         this.sectionMap.putIfAbsent(EnumSection.Unidentified, section);
         this.unIdentifiedSections.add(section);
-        if (DCConfig.Debug.getBooleanValue()) LOGGER.warn("unidentified section, slots: {}", section.slots());
+        if (DebugFlag.SECTION_HANDLER_LOG_UNIDENTIFIED.isEnabled()) {
+            LOGGER.warn("unidentified section, slots: {}", section.slots());
+        }
     }
 
     public static void onClientPlayerInit(Container playerContainer) {

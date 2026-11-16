@@ -3,6 +3,7 @@ package com.github.debris.debrisclient.feat.enchant.preview;
 import com.github.debris.debrisclient.ModReference;
 import com.github.debris.debrisclient.Platform;
 import com.github.debris.debrisclient.config.DCConfig;
+import com.github.debris.debrisclient.feat.DebugFlag;
 import com.github.debris.debrisclient.unsafe.mod.EnchantmentControlAccess;
 import com.github.debris.debrisclient.unsafe.mod.SoManyEnchantmentsAccess;
 import com.github.debris.debrisclient.util.RayTraceUtil;
@@ -39,7 +40,7 @@ public class XpSeedCracker {
 
     private EnchantingTableContext context = EnchantingTableContext.EMPTY;
 
-    private EnchantingTableData data;
+    private EnchantingTableData data = EnchantingTableData.EMPTY;
 
     private int localHigher;// 31 to 16 bits
 
@@ -60,10 +61,6 @@ public class XpSeedCracker {
             this.parallelChecker.maybeCancel();
             this.setState(CrackingState.PENDING);
         }
-    }
-
-    private boolean isDebug() {
-        return DCConfig.Debug.getBooleanValue();
     }
 
     private void setState(CrackingState state) {
@@ -87,17 +84,18 @@ public class XpSeedCracker {
     }
 
     public void update(ContainerEnchantment container, World world, ItemStack stack) {
-        if (this.data == null || !this.data.equals(container.enchantLevels, container.enchantClue, container.worldClue)) {
-            this.data = new EnchantingTableData(container.enchantLevels, container.enchantClue, container.worldClue);
-            if (stack.isEmpty() || !stack.isItemEnchantable()) {
-                this.clear();
-                return;
-            }
+        if (this.data.equals(container.enchantLevels, container.enchantClue, container.worldClue)) {
+            return;
         } else {
+            this.data = new EnchantingTableData(container.enchantLevels, container.enchantClue, container.worldClue);
+        }
+
+        if (stack.isEmpty() || !stack.isItemEnchantable()) {
+            this.clear();
             return;
         }
 
-        this.local = Platform.isSinglePlayer();
+        this.local = Platform.isSinglePlayer() && !DebugFlag.ENCHANT_CRACKER_IGNORE_LOCAL_INFO.isEnabled();
         int power = POWER_NOT_AVAILABLE;
         Minecraft client = Minecraft.getMinecraft();
         BlockPos blockPos = RayTraceUtil.getBlockPos(client);
@@ -113,7 +111,6 @@ public class XpSeedCracker {
             this.localHigher = ((packetXpSeed >> 16) & 0xFFFF) << 16;
         }
         this.medium = packetXpSeed & 0x0000FFF0;
-
 
         if (power != POWER_NOT_AVAILABLE) {
             this.crack(stack);
@@ -174,16 +171,18 @@ public class XpSeedCracker {
     }
 
     private void updateState() {
+        boolean logState = DebugFlag.ENCHANT_CRACKER_LOG_STATE.isEnabled();
+
         IntList potentials = candidates;
         int size = potentials.size();
         if (size == 0) {
             this.setState(CrackingState.FAIL);
-            if (isDebug()) LOGGER.info("0 match, this should not happen");
+            if (logState) LOGGER.info("0 match, this should not happen");
         } else if (size == 1) {
             this.setState(CrackingState.CRACKED);
         } else {
             this.setState(CrackingState.MULTICHOICE);
-            if (isDebug()) LOGGER.info("candidates size: {}", potentials.size());
+            if (logState) LOGGER.info("candidates size: {}", potentials.size());
         }
     }
 
