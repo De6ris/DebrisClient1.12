@@ -1,14 +1,15 @@
 package com.github.debris.debrisclient.mixin;
 
 import com.github.debris.debrisclient.ModReference;
+import com.github.debris.debrisclient.Platform;
 import org.spongepowered.asm.mixin.Mixins;
 import org.spongepowered.asm.mixin.connect.IMixinConnector;
-import zone.rong.mixinbooter.service.ModDiscoverer;
 
 public class MixinConnector implements IMixinConnector {
     @Override
     public void connect() {
-        if (ModDiscoverer.isModPresent(ModReference.XAERO_LIB)) {
+        Platform.HAS_MB = true;
+        if (Platform.earlyHasMod(ModReference.XAERO_LIB)) {
             Mixins.addConfiguration("mixins.debrisclient_xaero.json");
         }
     }

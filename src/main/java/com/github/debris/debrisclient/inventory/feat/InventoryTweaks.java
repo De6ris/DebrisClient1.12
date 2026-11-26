@@ -92,7 +92,7 @@ public class InventoryTweaks {
 
         Predicate<ItemStack> stackPredicate = x -> destination.streamNotEmpty()
                 .map(Slot::getStack)
-                .anyMatch(stack -> ItemUtil.compareIDNBT(stack, x));
+                .anyMatch(ItemUtil.predicateIDNBT(x));
 
         List<Slot> list = section.streamNotEmpty()
                 .filter(x -> stackPredicate.test(x.getStack()))

@@ -1,6 +1,6 @@
 package com.github.debris.debrisclient.mixin;
 
-import net.minecraftforge.fml.common.Loader;
+import com.github.debris.debrisclient.Platform;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -49,6 +49,6 @@ public class LateMixinConfig implements IMixinConfigPlugin {
     private boolean modLoadedForMixin(String mixinClassName) {
         String packagePath = mixinClassName.substring(0, mixinClassName.lastIndexOf("."));
         String packageName = packagePath.substring(packagePath.lastIndexOf(".") + 1);
-        return Loader.isModLoaded(packageName);
+        return Platform.earlyHasMod(packageName);
     }
 }
