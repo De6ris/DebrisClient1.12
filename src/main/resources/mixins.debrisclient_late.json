@@ -30,6 +30,7 @@
     "qualitytools.GuiReforgingStationMixin",
     "salutation.AdvancedTabCompleterMixin",
     "tweakeroo.DisableSignatureWarningMixin",
+    "tweakeroo.RenderUtilsMixin",
     "waila.RayTracingMixin",
     "waystones.GuiWaystoneListMixin",
     "xat.VIPHandlerMixin",

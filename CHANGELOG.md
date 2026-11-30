@@ -19,6 +19,7 @@
 * 现在`剔除实体`和`发光实体`列表都支持星号通配符了
 * 尝试让`附魔预览`兼容`enchantment controll`
 * 修复了`LateMixinConfig`过早访问导致的崩溃
+* 现在本模组的`freecam`可以兼容`tweakeroo`容器预览
 
 ---
 
