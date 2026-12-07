@@ -1,6 +1,17 @@
 malilib.gui.button.hovertext.add=Add
 malilib.gui.button.hovertext.remove=Remove
 
+gui.debrisclient.navigation.title=Debris Client
+gui.debrisclient.navigation.main=Main Settings
+gui.debrisclient.navigation.inventory=Inventory Settings
+gui.debrisclient.navigation.glow=Glowing Entity Types
+gui.debrisclient.entity_types.search=Search by name or ID
+gui.debrisclient.entity_types.search_pinyin=Search by name, pinyin, or ID
+gui.debrisclient.entity_types.empty=No matching entity types
+gui.debrisclient.entity_types.unselected=Unselected
+gui.debrisclient.entity_types.selected=Selected
+gui.debrisclient.entity_types.by_rule=By rule
+
 config.enum.tooltip.available=Available
 config.enum.tooltip.default=Default
 config.enum.tooltip.current=Current

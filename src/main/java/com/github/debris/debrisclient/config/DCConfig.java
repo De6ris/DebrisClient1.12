@@ -107,6 +107,7 @@ public class DCConfig extends ConfigHandlerImpl {
 
     public static final List<ConfigHotkey> HOTKEY;
 
+    public static final ConfigHotkey OpenNavigationScreen = ofHotkey("打开导航屏幕", "D,M");
     public static final ConfigHotkey OpenConfigScreen = ofHotkey("打开配置屏幕", "D,C");
     public static final ConfigHotkey OpenInventoryConfigScreen = ofHotkey("打开物品栏配置屏幕", "D,I", "相关功能已成为独立模块");
     public static final ConfigHotkey ToggleGameMode = ofHotkey("切换游戏模式", "F3,F4", "仅生存创造切换;旁观可用F3+N");
@@ -222,6 +223,7 @@ public class DCConfig extends ConfigHandlerImpl {
                 DebugFlagList
         );
         HOTKEY = ImmutableList.of(
+                OpenNavigationScreen,
                 OpenConfigScreen,
                 OpenInventoryConfigScreen,
                 ToggleGameMode,

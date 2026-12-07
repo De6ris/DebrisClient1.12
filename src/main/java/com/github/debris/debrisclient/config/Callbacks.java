@@ -5,6 +5,7 @@ import com.github.debris.debrisclient.feat.*;
 import com.github.debris.debrisclient.feat.enchant.plan.EnchantPlan;
 import com.github.debris.debrisclient.gui.screen.DCConfigScreen;
 import com.github.debris.debrisclient.gui.screen.InventoryConfigScreen;
+import com.github.debris.debrisclient.gui.screen.NavigationScreen;
 import com.github.debris.debrisclient.inventory.feat.BrewingBarrelTweak;
 import com.github.debris.debrisclient.inventory.feat.DisenchanterTweak;
 import com.github.debris.debrisclient.inventory.feat.InventoryTweaks;
@@ -20,6 +21,11 @@ public class Callbacks {
     public static final Logger LOGGER = LogManager.getLogger(Callbacks.class);
 
     public static void init(Minecraft client) {
+        DCConfig.OpenNavigationScreen.getKeybind().setCallback((action, key) -> {
+            client.displayGuiScreen(new NavigationScreen());
+            return true;
+        });
+
         DCConfig.OpenConfigScreen.getKeybind().setCallback((action, key) -> {
             client.displayGuiScreen(new DCConfigScreen(null));
             return true;

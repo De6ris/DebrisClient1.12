@@ -6,6 +6,17 @@ malilib.gui.button.ok=确定
 malilib.gui.button.reset=重置
 malilib.gui.button.reset.caps=重置
 
+gui.debrisclient.navigation.title=Debris Client 导航
+gui.debrisclient.navigation.main=主配置
+gui.debrisclient.navigation.inventory=物品栏配置
+gui.debrisclient.navigation.glow=发光实体类型
+gui.debrisclient.entity_types.search=按名称或 ID 搜索
+gui.debrisclient.entity_types.search_pinyin=按名称、拼音或 ID 搜索
+gui.debrisclient.entity_types.empty=没有匹配的实体类型
+gui.debrisclient.entity_types.unselected=未选中
+gui.debrisclient.entity_types.selected=已选中
+gui.debrisclient.entity_types.by_rule=规则匹配
+
 config.enum.tooltip.available=可用值
 config.enum.tooltip.default=默认值
 config.enum.tooltip.current=当前值
