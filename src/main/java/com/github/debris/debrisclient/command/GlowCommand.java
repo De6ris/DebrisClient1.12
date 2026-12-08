@@ -5,11 +5,15 @@ import com.github.debris.debrisclient.localization.ChatHudText;
 import com.github.debris.debrisclient.util.CollectionUtil;
 import com.github.debris.debrisclient.util.EntityType;
 import com.github.debris.debrisclient.util.RayTraceUtil;
+import fi.dy.masa.malilib.config.ConfigManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.entity.Entity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ResourceLocation;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GlowCommand extends AbstractCommand {
     public GlowCommand() {
@@ -28,7 +32,11 @@ public class GlowCommand extends AbstractCommand {
             sender.sendMessage(ChatHudText.ENTITY_TYPE_NULL.translate());
             return;
         }
-        CollectionUtil.maybeAddToList(DCConfig.GlowEntityList.getStrings(), type.toString());
+        List<String> entries = new ArrayList<>(DCConfig.GlowEntityList.getStrings());
+        if (CollectionUtil.maybeAddToList(entries, type.toString())) {
+            DCConfig.GlowEntityList.setStrings(entries);
+            ConfigManager.getInstance().onConfigsChanged(DCConfig.ID);
+        }
         sender.sendMessage(ChatHudText.ADDED_TO_LIST.translate(type.toString()));
     }
 }

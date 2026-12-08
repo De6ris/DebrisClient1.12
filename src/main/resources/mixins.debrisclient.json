@@ -38,6 +38,7 @@
     "client.resources.ILanguageManagerMixin",
     "client.resources.ILocaleMixin",
     "client.resources.LocaleMixin",
-    "client.world.WorldClientMixin"
+    "client.world.WorldClientMixin",
+    "client.world.WorldMixin"
   ]
 }

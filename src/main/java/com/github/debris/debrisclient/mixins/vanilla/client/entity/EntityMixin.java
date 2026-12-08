@@ -2,6 +2,7 @@ package com.github.debris.debrisclient.mixins.vanilla.client.entity;
 
 import com.github.debris.debrisclient.config.DCConfig;
 import com.github.debris.debrisclient.feat.EntityGlowing;
+import com.github.debris.debrisclient.feat.IClientGlowingEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
@@ -10,22 +11,18 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Entity.class)
-public abstract class EntityMixin {
+public abstract class EntityMixin implements IClientGlowingEntity {
     @Shadow
     public World world;
-
-    @Shadow
-    public int ticksExisted;
 
     @Shadow
     public abstract boolean isGlowing();
 
     @Unique
-    private boolean clientGlowing = false;
+    private volatile boolean clientGlowing = false;
 
     @Inject(method = "isGlowing", at = @At("HEAD"), cancellable = true)
     private void entityGlowing(CallbackInfoReturnable<Boolean> cir) {
@@ -47,10 +44,8 @@ public abstract class EntityMixin {
         }
     }
 
-    @Inject(method = "onUpdate", at = @At("HEAD"))
-    private void onUpdate(CallbackInfo ci) {
-        if (this.world.isRemote && this.ticksExisted % 20 == 0) {
-            this.clientGlowing = EntityGlowing.shouldGlow((Entity) (Object) this);
-        }
+    @Override
+    public void dc$refreshClientGlow() {
+        this.clientGlowing = EntityGlowing.shouldGlow((Entity) (Object) this);
     }
 }
