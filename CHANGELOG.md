@@ -16,6 +16,7 @@
 
 * `M,C`打开导航屏幕
 * 发光实体列表现在有搜索屏幕了
+* 尝试兼容`enchantment control 1.4.2.1`
 
 ---
 
@@ -24,7 +25,7 @@
 * `收纳物品`不再会在鼠标持有物品时尝试
 * 添加了`寄生虫发光`的预设
 * 现在`剔除实体`和`发光实体`列表都支持星号通配符了
-* 尝试让`附魔预览`兼容`enchantment controll`
+* 尝试让`附魔预览`兼容`enchantment control`
 * 修复了`LateMixinConfig`过早访问导致的崩溃
 * 现在本模组的`freecam`可以兼容`tweakeroo`容器预览
 

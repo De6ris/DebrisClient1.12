@@ -1,11 +1,14 @@
 package com.github.debris.debrisclient.feat.enchant;
 
 import com.github.debris.debrisclient.ModReference;
+import com.github.debris.debrisclient.unsafe.mod.EnchantmentControlAccess;
 import net.minecraft.item.ItemStack;
 
 public interface EnchantSystem {
     static EnchantSystem getInstance() {
-        if (ModReference.hasMod(ModReference.ENCHANTMENT_CONTROL)) return new EnchantmentControl();
+        if (ModReference.hasMod(ModReference.ENCHANTMENT_CONTROL) && EnchantmentControlAccess.usesCustomAnvilScaling()) {
+            return new EnchantmentControl();
+        }
         return new Vanilla();
     }
 
@@ -13,17 +16,14 @@ public interface EnchantSystem {
         return itemStack.getRepairCost();
     }
 
-    int asOperation(int punishment);
+    int asOperation(ItemStack itemStack);
 
     int asPunishment(int operation);
 
-    default int asOperation(ItemStack itemStack) {
-        return this.asOperation(getPunishment(itemStack));
-    }
-
     class Vanilla implements EnchantSystem {
         @Override
-        public int asOperation(int punishment) {
+        public int asOperation(ItemStack itemStack) {
+            int punishment = getPunishment(itemStack);
             int cursor = 0;
             int loop = 0;
             while (cursor != punishment && loop < 31) {
@@ -45,13 +45,13 @@ public interface EnchantSystem {
 
     class EnchantmentControl implements EnchantSystem {
         @Override
-        public int asOperation(int punishment) {
-            return (int) Math.sqrt(punishment);
+        public int asOperation(ItemStack itemStack) {
+            return EnchantmentControlAccess.getAnvilOperationCount(itemStack);
         }
 
         @Override
         public int asPunishment(int operation) {
-            return operation * operation;
+            return EnchantmentControlAccess.getAnvilPunishment(operation);
         }
     }
 }

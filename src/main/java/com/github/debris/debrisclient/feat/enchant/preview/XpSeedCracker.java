@@ -22,8 +22,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.fml.common.Loader;
-import net.minecraftforge.fml.common.ModContainer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -90,7 +88,7 @@ public class XpSeedCracker {
             this.data = new EnchantingTableData(container.enchantLevels, container.enchantClue, container.worldClue);
         }
 
-        if (stack.isEmpty() || !stack.isItemEnchantable()) {
+        if (stack.isEmpty() || !canPreview(stack)) {
             this.clear();
             return;
         }
@@ -186,8 +184,14 @@ public class XpSeedCracker {
         }
     }
 
+    private static boolean canPreview(ItemStack stack) {
+        return stack.isItemEnchantable() || (ModReference.hasMod(ModReference.ENCHANTMENT_CONTROL)
+                && EnchantmentControlAccess.canReEnchant(stack));
+    }
+
     private static int getPower(World world, BlockPos position) {
-        boolean ignoreAir = ModReference.hasMod(ModReference.ENCHANTMENT_CONTROL);
+        boolean ignoreAir = ModReference.hasMod(ModReference.ENCHANTMENT_CONTROL)
+                && EnchantmentControlAccess.ignoresBookshelfAirRequirement();
         float power = 0;
         for (int j = -1; j <= 1; ++j) {
             for (int k = -1; k <= 1; ++k) {
@@ -260,17 +264,17 @@ public class XpSeedCracker {
             SoManyEnchantmentsAccess.setThreadLocals(context.player);
         }
 
-        if (isEnchantmentControl_1301()) {
-            EnchantmentControlAccess.setContext(context.world, context.player, enchantSlot + 1, context.position);
+        if (!ModReference.hasMod(ModReference.ENCHANTMENT_CONTROL)) {
+            return getEnchantmentList(rand, stack, enchantSlot, level, seed);
         }
 
-        List<EnchantmentData> list = getEnchantmentList(rand, stack, enchantSlot, level, seed);
-
-        if (isEnchantmentControl_1301()) {
-            list = EnchantmentControlAccess.reroll(stack, list);
+        EnchantmentControlAccess.setContext(context.world, context.player, enchantSlot + 1, context.position);
+        try {
+            List<EnchantmentData> list = getEnchantmentList(rand, stack, enchantSlot, level, seed);
+            return EnchantmentControlAccess.applyReEnchanting(stack, list);
+        } finally {
+            EnchantmentControlAccess.clearContext();
         }
-
-        return list;
     }
 
     @NotNull
@@ -284,20 +288,5 @@ public class XpSeedCracker {
         }
 
         return list;
-    }
-
-    private static Boolean EC_1301 = null;
-
-    private static boolean isEnchantmentControl_1301() {
-        if (EC_1301 != null) return EC_1301;
-
-        ModContainer modContainer = Loader.instance().getIndexedModList().get(ModReference.ENCHANTMENT_CONTROL);
-        if (modContainer == null) {
-            EC_1301 = false;
-        } else {
-            EC_1301 = modContainer.getVersion().equals("1.3.0.1");
-        }
-
-        return EC_1301;
     }
 }

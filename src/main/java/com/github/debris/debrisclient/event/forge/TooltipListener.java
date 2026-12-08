@@ -54,7 +54,7 @@ public class TooltipListener {
         if (ModReference.hasMod(ModReference.ENCHANTMENT_CONTROL)) return;
         int punishment = EnchantSystem.getPunishment(itemStack);
         if (punishment > 0) {
-            int operations = EnchantSystem.getInstance().asOperation(punishment);
+            int operations = EnchantSystem.getInstance().asOperation(itemStack);
             toolTip.add(TooltipText.ANVIL_PUNISHMENT.formatChinese(punishment, operations));
         }
     }
