@@ -15,6 +15,10 @@ public class Platform {
         return Minecraft.getMinecraft().gameDir.toPath();
     }
 
+    public static Path getConfigDir() {
+        return getRootDir().resolve("config");
+    }
+
     public static boolean isSinglePlayer() {
         return Minecraft.getMinecraft().isSingleplayer();
     }

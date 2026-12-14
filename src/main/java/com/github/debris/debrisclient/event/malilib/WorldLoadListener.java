@@ -1,6 +1,7 @@
 package com.github.debris.debrisclient.event.malilib;
 
 import com.github.debris.debrisclient.config.DCConfig;
+import com.github.debris.debrisclient.feat.DesiredItem;
 import com.github.debris.debrisclient.feat.FreeCam;
 import com.github.debris.debrisclient.feat.IMBlocker;
 import fi.dy.masa.malilib.interfaces.IWorldLoadListener;
@@ -19,5 +20,6 @@ public class WorldLoadListener implements IWorldLoadListener {
     public void onWorldLoadPost(@Nullable WorldClient worldBefore, @Nullable WorldClient worldAfter, Minecraft mc) {
         IMBlocker.onWorldLoad();
         DCConfig.RuneTweak.onValueChanged();
+        DesiredItem.load();
     }
 }

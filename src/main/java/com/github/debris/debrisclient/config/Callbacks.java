@@ -22,7 +22,7 @@ public class Callbacks {
 
     public static void init(Minecraft client) {
         DCConfig.OpenNavigationScreen.getKeybind().setCallback((action, key) -> {
-            client.displayGuiScreen(new NavigationScreen());
+            client.displayGuiScreen(new NavigationScreen(null));
             return true;
         });
 

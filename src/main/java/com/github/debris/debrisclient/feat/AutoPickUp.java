@@ -7,7 +7,6 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.multiplayer.PlayerControllerMP;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.MovementInput;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -35,16 +34,12 @@ public class AutoPickUp {
         float pitch = player.rotationPitch;
         entityItems.stream()
                 .filter(player::canEntityBeSeen)
-//                .filter(x -> !shouldSkip(x.getItem()))
+                .filter(x -> DesiredItem.matches(x.getItem()))
                 .limit(10)
                 .forEach(x -> {
                     PlayerRotation.lookAtEntity(player, x);
                     playerController.interactWithEntity(player, x, EnumHand.MAIN_HAND);
                 });
         PlayerRotation.lookAtAngles(player, yaw, pitch);
-    }
-
-    private static boolean shouldSkip(ItemStack stack) {
-        return false;
     }
 }

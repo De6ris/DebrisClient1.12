@@ -49,6 +49,10 @@ public class EntityGlowing {
         return false;
     }
 
+    private static boolean isDesiredItem(Entity entity) {
+        return entity instanceof EntityItem && DesiredItem.matches(((EntityItem) entity).getItem());
+    }
+
     private static void register(ConfigBoolean config, Predicate<Entity> predicate) {
         register(entity -> config.getBooleanValue() && predicate.test(entity));
     }
@@ -64,7 +68,7 @@ public class EntityGlowing {
     static {
         register(EntityGlowing::isInList);
         register(DCConfig.LibrarianGlowing, EntityGlowing::isLibrarian);
-        register(DCConfig.ItemGlowing, entity -> entity instanceof EntityItem);
+        register(DCConfig.ItemGlowing, EntityGlowing::isDesiredItem);
         register(DCConfig.ElderGuardianGlowing, entity -> entity instanceof EntityElderGuardian);
         register(DCConfig.BossGlowing, ModReference.LYCANITES_MOBS, LycanitesmobsAccess::isBoss);
         register(DCConfig.DragonGlowing, ModReference.ICE_AND_FIRE, IceAndFireAccess::isDragon);
