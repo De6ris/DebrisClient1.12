@@ -21,6 +21,12 @@
 * 移除了`附魔规划`的快捷键, 请使用`/dcenchantplan`
 * 移除了`打开物品栏配置`的快捷键, 请通过`D,M`导航进入
 * 现在物品白名单选择屏幕中也可使用右键
+* 为以下模组的群系添加了翻译名:
+    * betterendforge
+    * mindpalaces
+    * netherapi
+    * srpmixins
+    * suikecherry
 
 ---
 
