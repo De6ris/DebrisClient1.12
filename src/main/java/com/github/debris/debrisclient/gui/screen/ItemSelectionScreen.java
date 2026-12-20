@@ -125,7 +125,6 @@ public class ItemSelectionScreen extends GuiContainer {
 
     @Override
     protected void mouseClicked(int mouseX, int mouseY, int button) {
-        if (button != 0) return;
         Slot slot = this.slotAt(mouseX, mouseY);
         if (slot == null) return;
         if (slot.slotNumber < DesiredItem.CAPACITY) {

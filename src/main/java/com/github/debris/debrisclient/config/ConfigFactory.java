@@ -76,6 +76,14 @@ public class ConfigFactory {
         return new ConfigEnum<>(name, defaultValue, comment);
     }
 
+    public static void setToggleCallback(ConfigHotkey config, ConfigBoolean configBoolean) {
+        config.getKeybind().setCallback((action, key) -> {
+            configBoolean.toggleBooleanValue();
+            InfoUtils.printBooleanConfigToggleMessage(config.getPrettyName(), configBoolean.getBooleanValue());
+            return true;
+        });
+    }
+
     public static void setToggleCallback(ConfigHotkey config, IHotkeyCallback rawCallback, BooleanSupplier newValue) {
         config.getKeybind().setCallback((action, key) -> {
             boolean success = rawCallback.onKeyAction(action, key);

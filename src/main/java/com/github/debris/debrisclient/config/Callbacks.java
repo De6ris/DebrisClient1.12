@@ -2,9 +2,7 @@ package com.github.debris.debrisclient.config;
 
 import com.github.debris.debrisclient.ModReference;
 import com.github.debris.debrisclient.feat.*;
-import com.github.debris.debrisclient.feat.enchant.plan.EnchantPlan;
 import com.github.debris.debrisclient.gui.screen.DCConfigScreen;
-import com.github.debris.debrisclient.gui.screen.InventoryConfigScreen;
 import com.github.debris.debrisclient.gui.screen.NavigationScreen;
 import com.github.debris.debrisclient.inventory.feat.BrewingBarrelTweak;
 import com.github.debris.debrisclient.inventory.feat.DisenchanterTweak;
@@ -31,11 +29,6 @@ public class Callbacks {
             return true;
         });
 
-        DCConfig.OpenInventoryConfigScreen.getKeybind().setCallback((action, key) -> {
-            client.displayGuiScreen(new InventoryConfigScreen(null));
-            return true;
-        });
-
         DCConfig.ToggleGameMode.getKeybind().setCallback((action, key) -> MiscFeat.toggleGameMode(client));
 
         DCConfig.CopyTPCommand.getKeybind().setCallback((action, key) -> MiscFeat.copyTPCommand(client));
@@ -59,7 +52,7 @@ public class Callbacks {
         ConfigFactory.setToggleCallback(DCConfig.HoldAttack, (action, key) -> AutoClicker.toggleHoldAttack(client), () -> AutoClicker.isHoldAttacking(client));
         ConfigFactory.setToggleCallback(DCConfig.HoldUse, (action, key) -> AutoClicker.toggleHoldUse(client), () -> AutoClicker.isHoldUsing(client));
 
-        DCConfig.AnvilEnchantPlan.getKeybind().setCallback((action, key) -> EnchantPlan.run(client));
+        ConfigFactory.setToggleCallback(DCConfig.ToggleEntityGlowing, DCConfig.EnableEntityGlowing);
 
         DCConfig.FastSearch.getKeybind().setCallback((action, key) -> SearchTweaks.searchHovered(client));
         DCConfig.ClearSearch.getKeybind().setCallback((action, key) -> SearchTweaks.clear(client));

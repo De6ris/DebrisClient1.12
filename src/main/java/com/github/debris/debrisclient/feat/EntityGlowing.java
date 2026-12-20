@@ -28,6 +28,7 @@ public class EntityGlowing {
     }
 
     public static boolean shouldGlow(Entity entity) {
+        if (!DCConfig.EnableEntityGlowing.getBooleanValue()) return false;
         if (DCConfig.AllEntitiesGlowing.getBooleanValue()) return true;
         return ENTRIES.stream().anyMatch(x -> x.test(entity));
     }

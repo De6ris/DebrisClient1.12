@@ -107,7 +107,6 @@ public class DCConfig extends ConfigHandlerImpl {
 
     public static final ConfigHotkey OpenNavigationScreen = ofHotkey("打开导航屏幕", "D,M");
     public static final ConfigHotkey OpenConfigScreen = ofHotkey("打开配置屏幕", "D,C");
-    public static final ConfigHotkey OpenInventoryConfigScreen = ofHotkey("打开物品栏配置屏幕", "D,I", "相关功能已成为独立模块");
     public static final ConfigHotkey ToggleGameMode = ofHotkey("切换游戏模式", "F3,F4", "仅生存创造切换;旁观可用F3+N");
     public static final ConfigHotkey CopyTPCommand = ofHotkey("复制TP指令", "F3,C");
     public static final ConfigHotkey AddToIMBlockerWhiteList = ofHotkey("添加GUI至输入法修复白名单", "F5", KeybindSettings.GUI, "在GUI中按下");
@@ -118,7 +117,7 @@ public class DCConfig extends ConfigHandlerImpl {
     public static final ConfigHotkey FreeCam = ofHotkey("灵魂出窍", "", "比tweakeroo好在\n玩家不会浮空\n渲染云不会闪烁\n兼容更多模组");
     public static final ConfigHotkey HoldAttack = ofHotkey("长按左键", "", "比tweakeroo好在关了会停");
     public static final ConfigHotkey HoldUse = ofHotkey("长按右键", "", "比tweakeroo好在关了会停");
-    public static final ConfigHotkey AnvilEnchantPlan = ofHotkey("附魔规划", "", "手持需附魔物品,将附魔书置于物品栏\n仅供参考, 不一定最优");
+    public static final ConfigHotkey ToggleEntityGlowing = ofHotkey("切换实体发光", "", KeybindSettings.PRESS_ALLOWEXTRA);
     @RequiresMod({ModReference.REFINED_STORAGE, ModReference.JEI})
     public static final ConfigHotkey FastSearch = ofHotkey("快速搜索", "F", KeybindSettings.GUI, "在RS终端中搜索Jei原料");
     @RequiresMod({ModReference.REFINED_STORAGE, ModReference.JEI})
@@ -150,10 +149,11 @@ public class DCConfig extends ConfigHandlerImpl {
 
     public static final List<IConfigBase> GLOWS;
 
+    public static final ConfigBoolean EnableEntityGlowing = ofBoolean("启用实体发光", true);
     public static final ConfigBoolean SkipCullingGlowingEntity = ofBoolean("跳过剔除发光实体", true, "EntityCulling");
     public static final ConfigBoolean AllEntitiesGlowing = ofBoolean("全部实体发光", false, "小心帧率");
     public static final ConfigBoolean GlowingEntitySpawnNotify = ofBoolean("发光实体生成提示", false);
-    public static final ConfigBoolean BountifulGlowingColor = ofBoolean("丰富的发光颜色", false);
+    public static final ConfigBoolean BountifulGlowingColor = ofBoolean("丰富的发光颜色", false, "根据生成组分配颜色");
     public static final ConfigBoolean LibrarianGlowing = ofBoolean("图书管理员发光", false);
     public static final ConfigBoolean ItemGlowing = ofBoolean("物品发光", false);
     public static final ConfigBoolean ElderGuardianGlowing = ofBoolean("远古守卫者发光", false);
@@ -222,7 +222,6 @@ public class DCConfig extends ConfigHandlerImpl {
         HOTKEY = ImmutableList.of(
                 OpenNavigationScreen,
                 OpenConfigScreen,
-                OpenInventoryConfigScreen,
                 ToggleGameMode,
                 CopyTPCommand,
                 AddToIMBlockerWhiteList,
@@ -232,7 +231,7 @@ public class DCConfig extends ConfigHandlerImpl {
                 FreeCam,
                 HoldAttack,
                 HoldUse,
-                AnvilEnchantPlan,
+                ToggleEntityGlowing,
                 FastSearch,
                 ClearSearch,
                 DebugKey
@@ -252,6 +251,7 @@ public class DCConfig extends ConfigHandlerImpl {
                 MuteAegis
         );
         GLOWS = ImmutableList.of(
+                EnableEntityGlowing,
                 SkipCullingGlowingEntity,
                 AllEntitiesGlowing,
                 GlowingEntitySpawnNotify,
