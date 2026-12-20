@@ -43,7 +43,6 @@ public class ModReference {
     public static final String XAERO_LIB = "xaerolib";
     public static final String XAERO_MINI_MAP = "xaerominimap";
     public static final String XAERO_WORLD_MAP = "xaeroworldmap";
-    public static final String XRAY = "xray";
 
     public static boolean hasMod(String modId) {
         return Loader.isModLoaded(modId);

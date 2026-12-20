@@ -4,6 +4,7 @@ import com.github.debris.debrisclient.unsafe.mod.FermiumBooterAccess;
 import com.github.debris.debrisclient.unsafe.mod.MixinBooterAccess;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.fml.common.Loader;
+import org.apache.commons.lang3.SystemUtils;
 
 import java.nio.file.Path;
 
@@ -21,6 +22,10 @@ public class Platform {
 
     public static boolean isSinglePlayer() {
         return Minecraft.getMinecraft().isSingleplayer();
+    }
+
+    public static boolean isJava8() {
+        return SystemUtils.IS_JAVA_1_8;
     }
 
     public static boolean earlyHasMod(String modId) {

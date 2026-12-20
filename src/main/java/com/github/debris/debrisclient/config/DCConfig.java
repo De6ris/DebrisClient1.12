@@ -57,7 +57,7 @@ public class DCConfig extends ConfigHandlerImpl {
 
     public static final List<IConfigBase> INTEGRATION;
 
-    public static final ConfigBoolean IMBlocker = ofBoolean("输入法修复", false, "根据GUI的输入需求, 启用或禁用输入法");
+    public static final ConfigBoolean IMBlocker = ofBoolean("输入法修复", false, "根据GUI的输入需求, 启用或禁用输入法\n已知在outlands上会无响应");
     public static final ConfigBoolean ForceASCII = ofBoolean("强制ASCII字体", true, "修改后需重载语言文件");
     public static final ConfigBoolean ProgressResuming = ofBoolean("进度保存", true, "masa菜单");
     public static final ConfigBoolean PinYinSearch = ofBoolean("拼音搜索", true, "需要jech, 支持由MaLiLib驱动的模组");
@@ -65,8 +65,6 @@ public class DCConfig extends ConfigHandlerImpl {
     public static final ConfigBoolean TranslationKeySearch = ofBoolean("翻译键搜索", false, "对Jei有效(未实现)");
     @RequiresMod(ModReference.FORGOTTEN_ITEMS)
     public static final ConfigBoolean RuneTweak = ofBoolean("符文功能", false, "forgotten items: 生存模式查看符文产出");
-    @RequiresMod(ModReference.XRAY)
-    public static final ConfigBoolean XRayAutoColorSelection = ofBoolean("XRay自动取色", true, "");
     @RequiresMod(ModReference.XAERO_MINI_MAP)
     public static final ConfigBoolean FastWaypoint = ofBoolean("快速路径点", false, "xaero路径点: 在指路石和村民GUI添加按钮以快速创建");
     @RequiresMod(value = {ModReference.BOUNTIFUL_BAUBLES, ModReference.QUALITY_TOOLS}, matchType = MatchType.ANY)
@@ -198,7 +196,6 @@ public class DCConfig extends ConfigHandlerImpl {
                 CommentSearch,
                 TranslationKeySearch,
                 RuneTweak,
-                XRayAutoColorSelection,
                 FastWaypoint,
                 AutoReforging,
                 ReforgingLevel,

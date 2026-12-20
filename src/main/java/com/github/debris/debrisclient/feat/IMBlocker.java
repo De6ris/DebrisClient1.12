@@ -1,5 +1,6 @@
 package com.github.debris.debrisclient.feat;
 
+import com.github.debris.debrisclient.Platform;
 import com.github.debris.debrisclient.config.DCConfig;
 import com.github.debris.debrisclient.unsafe.windows.WindowsImManager;
 import com.google.common.collect.ImmutableList;
@@ -14,7 +15,7 @@ import javax.annotation.Nullable;
 public class IMBlocker {
     private static final OSType OS_TYPE = OSType.get();
 
-    private static final boolean VALID = OS_TYPE != OSType.NONE;
+    private static final boolean VALID = OS_TYPE != OSType.NONE && Platform.isJava8();
 
     public static final ImmutableList<String> BUILT_IN_SCREENS = ImmutableList.of(
             "xaero.common.gui.GuiAddWaypoint",
