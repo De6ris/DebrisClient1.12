@@ -29,15 +29,6 @@ public class FastWaypoint {
         return DCConfig.FastWaypoint.getBooleanValue();
     }
 
-    public static GuiButton createButtonWaystone(GuiScreen screen) {
-        return new GuiBetterButton(BUTTON_ID,
-                0,
-                0,
-                50,
-                16,
-                "创建路径点");
-    }
-
     public static GuiButton createButtonVillager(GuiContainer guiContainer) {
         return new GuiBetterButton(BUTTON_ID,
                 guiContainer.getGuiLeft(),

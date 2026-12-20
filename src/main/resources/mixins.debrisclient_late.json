@@ -32,7 +32,6 @@
     "tweakeroo.DisableSignatureWarningMixin",
     "tweakeroo.RenderUtilsMixin",
     "waila.RayTracingMixin",
-    "waystones.GuiWaystoneListMixin",
     "xat.VIPHandlerMixin",
     "xray.EventsMixin"
   ],

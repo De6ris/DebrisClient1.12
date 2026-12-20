@@ -66,7 +66,7 @@ public class DCConfig extends ConfigHandlerImpl {
     @RequiresMod(ModReference.FORGOTTEN_ITEMS)
     public static final ConfigBoolean RuneTweak = ofBoolean("符文功能", false, "forgotten items: 生存模式查看符文产出");
     @RequiresMod(ModReference.XAERO_MINI_MAP)
-    public static final ConfigBoolean FastWaypoint = ofBoolean("快速路径点", false, "xaero路径点: 在指路石和村民GUI添加按钮以快速创建");
+    public static final ConfigBoolean FastWaypoint = ofBoolean("快速路径点", false, "xaero路径点: 在村民GUI添加按钮以快速创建");
     @RequiresMod(value = {ModReference.BOUNTIFUL_BAUBLES, ModReference.QUALITY_TOOLS}, matchType = MatchType.ANY)
     public static final ConfigBoolean AutoReforging = ofBoolean("自动重铸功能", false, "bountiful baubles & quality tools\n在GUI中添加按钮");
     @RequiresMod(ModReference.QUALITY_TOOLS)
