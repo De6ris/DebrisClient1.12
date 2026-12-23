@@ -27,6 +27,7 @@
     * netherapi
     * srpmixins
     * suikecherry
+* 重做了原版群系的翻译
 
 ---
 
