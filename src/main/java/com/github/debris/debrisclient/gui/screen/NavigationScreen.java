@@ -56,7 +56,7 @@ public class NavigationScreen extends GuiScreen {
                 break;
             case ITEMS:
                 if (Predicates.notInGame(this.mc)) return;
-                this.mc.displayGuiScreen(new ItemSelectionScreen(this));
+                this.mc.displayGuiScreen(new DesiredItemEditScreen(this));
                 break;
             case DONE:
                 this.mc.displayGuiScreen(this.parent);

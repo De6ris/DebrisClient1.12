@@ -1,9 +1,10 @@
 package com.github.debris.debrisclient.integration.jei;
 
 import com.github.debris.debrisclient.feat.DesiredItem;
-import com.github.debris.debrisclient.gui.screen.ItemSelectionScreen;
+import com.github.debris.debrisclient.gui.screen.DesiredItemEditScreen;
 import com.github.debris.debrisclient.util.JeiUtil;
 import mezz.jei.api.IJeiRuntime;
+import mezz.jei.api.gui.IAdvancedGuiHandler;
 import mezz.jei.api.gui.IGhostIngredientHandler;
 import mezz.jei.input.IClickedIngredient;
 import mezz.jei.input.IShowsRecipeFocuses;
@@ -15,7 +16,17 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class ItemTemplateHandler implements IGhostIngredientHandler<ItemSelectionScreen> {
+public class ItemTemplateHandler implements IGhostIngredientHandler<DesiredItemEditScreen>, IAdvancedGuiHandler<DesiredItemEditScreen> {
+    @Override
+    public Class<DesiredItemEditScreen> getGuiContainerClass() {
+        return DesiredItemEditScreen.class;
+    }
+
+    @Override
+    public List<Rectangle> getGuiExtraAreas(DesiredItemEditScreen screen) {
+        return Collections.singletonList(screen.getSidebarArea());
+    }
+
     public static ItemStack getStackAt(int x, int y) {
         IJeiRuntime runtime = JeiUtil.jeiRuntime;
         if (runtime == null) return ItemStack.EMPTY;
@@ -32,7 +43,7 @@ public class ItemTemplateHandler implements IGhostIngredientHandler<ItemSelectio
     }
 
     @Override
-    public <I> List<Target<I>> getTargets(ItemSelectionScreen screen, I ingredient, boolean doStart) {
+    public <I> List<Target<I>> getTargets(DesiredItemEditScreen screen, I ingredient, boolean doStart) {
         if (!(ingredient instanceof ItemStack) || ((ItemStack) ingredient).isEmpty()) return Collections.emptyList();
         List<Target<I>> targets = new ArrayList<>();
         for (int i = 0; i < DesiredItem.CAPACITY; i++) {
