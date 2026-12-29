@@ -6,13 +6,18 @@ import com.github.debris.debrisclient.feat.enchant.EnchantSystem;
 import com.github.debris.debrisclient.localization.TooltipText;
 import com.github.debris.debrisclient.util.EnchantUtil;
 import com.github.debris.debrisclient.util.StringUtil;
+import fi.dy.masa.malilib.util.GuiUtils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiEnchantment;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.ContainerEnchantment;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
@@ -48,6 +53,8 @@ public class TooltipListener {
         addAnvilPunishTooltip(toolTip, itemStack);
 
         addXpTomeTooltip(id, toolTip, itemStack);
+
+        addEnchantabilityTooltip(toolTip, itemStack);
     }
 
     private static void addAnvilPunishTooltip(List<String> toolTip, ItemStack itemStack) {
@@ -80,5 +87,25 @@ public class TooltipListener {
         if (level != -1) {
             toolTip.add(TooltipText.EQUIVALENT_LEVEL.formatChinese(level));
         }
+    }
+
+    private static void addEnchantabilityTooltip(List<String> toolTip, ItemStack itemStack) {
+        if (itemStack.isEmpty() || !itemStack.isItemEnchantable()) return;
+
+        GuiScreen screen = GuiUtils.getCurrentScreen();
+        if (!(screen instanceof GuiEnchantment)) return;
+        GuiEnchantment guiEnchantment = (GuiEnchantment) screen;
+
+        ContainerEnchantment container = (ContainerEnchantment) guiEnchantment.inventorySlots;
+        int level = container.enchantLevels[2];
+        if (level <= 0) return;
+
+        int i = itemStack.getItem().getItemEnchantability(itemStack);
+        level = level + 1 + 2 * ((int) i / 4);
+        float f = 0.15F;// right half open interval
+        float intermediate = (float) level + (float) level * f;
+        // not precise if intermediate % 1 == 0.5f
+        level = MathHelper.clamp(Math.round(intermediate), 1, Integer.MAX_VALUE);
+        toolTip.add(TooltipText.MAX_ENCHANTABILITY.formatChinese(level));
     }
 }
