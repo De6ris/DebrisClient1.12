@@ -81,7 +81,9 @@ public class SortInventory {
         List<Slot> slots = section.slots();
         for (int index = slots.size() - 2; index >= 0; index--) {// inverse order reduce operations; skip the last
             Slot slot = slots.get(index);
-            if (!ItemUtil.isContainer(slot.getStack())) continue;// skip those not container
+            ItemStack stack = slot.getStack();
+            if (stack.isEmpty()) continue;
+            if (!ItemUtil.isContainer(stack)) continue;// skip those not container
             moveToNextNonContainer(slots, index, slot);
         }
     }

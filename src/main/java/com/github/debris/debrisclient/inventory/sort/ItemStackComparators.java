@@ -18,30 +18,27 @@ public class ItemStackComparators {
     public static final Comparator<ItemStack> COUNT = Comparator.comparing(ItemStack::getCount);
     public static final Comparator<ItemStack> SHULKER_BOX = ItemStackComparators::compareShulkerBox;
     public static final Comparator<ItemStack> CHARM_CRATE = ItemStackComparators::compareCharmCrate;
+    public static final Comparator<ItemStack> BUNDLE = ItemStackComparators::compareBundle;
     public static final Comparator<ItemStack> ENCHANTMENT = ItemStackComparators::compareEnchantment;
     public static final Comparator<ItemStack> DAMAGE = Comparator.comparing(ItemStack::getItemDamage);
     public static final Comparator<ItemStack> WINE_QUALITY = ItemStackComparators::compareWineQuality;
 
     private static int compareShulkerBox(ItemStack c1, ItemStack c2) {
-        if (ItemUtil.isShulkerBox(c1) && ItemUtil.isShulkerBox(c2)) {
-            List<ItemStack> list1 = ItemUtil.filterNonEmpty(ItemUtil.readShulkerBox(c1));
-            List<ItemStack> list2 = ItemUtil.filterNonEmpty(ItemUtil.readShulkerBox(c2));
-            int compare = Integer.compare(list1.size(), list2.size());// comparing size
-            if (compare != 0) return compare;
-            if (list1.isEmpty()) return 0;
-            if (isPureItemStackList(list1) && isPureItemStackList(list2)) {
-                ItemStack itemStack1 = list1.get(0);
-                ItemStack itemStack2 = list2.get(0);
-                return SortCategory.getItemStackSorter().compare(itemStack1, itemStack2);
-            }
-        }
-        return 0;
+        return compareContainer(c1, c2, ItemUtil::isShulkerBox, ItemUtil::readShulkerBox);
     }
 
     private static int compareCharmCrate(ItemStack c1, ItemStack c2) {// TODO not working
-        if (ItemUtil.isCharmCrate(c1) && ItemUtil.isCharmCrate(c2)) {
-            List<ItemStack> list1 = ItemUtil.filterNonEmpty(ItemUtil.readCharmCrate(c1));
-            List<ItemStack> list2 = ItemUtil.filterNonEmpty(ItemUtil.readCharmCrate(c2));
+        return compareContainer(c1, c2, ItemUtil::isCharmCrate, ItemUtil::readCharmCrate);
+    }
+
+    public static int compareBundle(ItemStack c1, ItemStack c2) {
+        return compareContainer(c1, c2, ItemUtil::isBundle, ItemUtil::readBundle);
+    }
+
+    private static int compareContainer(ItemStack c1, ItemStack c2, Predicate<ItemStack> predicate, ContainerReader reader) {
+        if (predicate.test(c1) && predicate.test(c2)) {
+            List<ItemStack> list1 = ItemUtil.filterNonEmpty(reader.read(c1));
+            List<ItemStack> list2 = ItemUtil.filterNonEmpty(reader.read(c2));
             int compare = Integer.compare(list1.size(), list2.size());// comparing size
             if (compare != 0) return compare;
             if (list1.isEmpty()) return 0;
@@ -84,4 +81,8 @@ public class ItemStackComparators {
         return 0;
     }
 
+    @FunctionalInterface
+    private interface ContainerReader {
+        List<ItemStack> read(ItemStack itemStack);
+    }
 }

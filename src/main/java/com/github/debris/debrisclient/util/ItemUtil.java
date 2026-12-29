@@ -1,6 +1,5 @@
 package com.github.debris.debrisclient.util;
 
-
 import com.github.debris.debrisclient.ModReference;
 import com.github.debris.debrisclient.unsafe.mod.CharmAccess;
 import com.google.common.collect.ImmutableList;
@@ -11,9 +10,12 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.NonNullList;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.util.Constants;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -58,6 +60,19 @@ public class ItemUtil {
         return readContainer(itemStack, 9, ImmutableList.of("BlockEntityTag", "inventory"));
     }
 
+    @SuppressWarnings("DataFlowIssue")
+    public static List<ItemStack> readBundle(ItemStack itemStack) {
+//        return readContainer(itemStack, 64, Collections.emptyList());
+        if (!itemStack.hasTagCompound()) return Collections.emptyList();
+        NBTTagList list = itemStack.getTagCompound().getTagList("Items", Constants.NBT.TAG_COMPOUND);
+        List<ItemStack> items = new ArrayList<>();
+        for (int i = 0; i < list.tagCount(); i++) {
+            ItemStack item = new ItemStack(list.getCompoundTagAt(i));
+            if (!item.isEmpty()) items.add(item);
+        }
+        return items;
+    }
+
     public static List<ItemStack> readContainer(ItemStack itemStack, int size, String path) {
         return readContainer(itemStack, size, Collections.singletonList(path));
     }
@@ -82,10 +97,18 @@ public class ItemUtil {
         return items;
     }
 
-    @SuppressWarnings("RedundantIfStatement")
+    @SuppressWarnings({"RedundantIfStatement", "DataFlowIssue"})
     public static boolean isContainer(ItemStack itemStack) {
         if (isShulkerBox(itemStack)) return true;
         if (isCharmCrate(itemStack)) return true;
+        if (isBundle(itemStack)) return true;
+
+        if (itemStack.hasTagCompound()) {
+            NBTTagCompound tagCompound = itemStack.getTagCompound();
+            if (tagCompound.hasKey("Items", Constants.NBT.TAG_LIST)
+                    || tagCompound.hasKey("BlockEntityTag", Constants.NBT.TAG_COMPOUND)
+            ) return true;
+        }
         return false;
     }
 
@@ -106,5 +129,11 @@ public class ItemUtil {
         if (!ModReference.hasMod(ModReference.CHARM)) return false;
         Optional<Block> block = asBlock(itemStack.getItem());
         return block.isPresent() && CharmAccess.isCrate(block.get());
+    }
+
+    public static boolean isBundle(ItemStack itemStack) {
+        ResourceLocation id = Item.REGISTRY.getNameForObject(itemStack.getItem());
+        if (id == null) return false;
+        return id.getNamespace().equals("debrisbundles");
     }
 }

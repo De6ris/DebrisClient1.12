@@ -38,6 +38,7 @@ public enum SortCategory {
                 .thenComparing(ItemStackComparators.META)
                 .thenComparing(ItemStackComparators.SHULKER_BOX)
                 .thenComparing(ItemStackComparators.CHARM_CRATE)
+                .thenComparing(ItemStackComparators.BUNDLE)
                 .thenComparing(ItemStackComparators.ENCHANTMENT.reversed())// more enchantments come first
                 .thenComparing(ItemStackComparators.WINE_QUALITY.reversed())// better quality come first
                 // 1.12: damage is meta
