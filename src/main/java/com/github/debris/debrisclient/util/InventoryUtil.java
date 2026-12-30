@@ -1,7 +1,7 @@
 package com.github.debris.debrisclient.util;
 
+import com.github.debris.debrisclient.gui.screen.ClientOnlyContainer;
 import com.github.debris.debrisclient.inventory.section.ContainerSection;
-import fi.dy.masa.malilib.util.GuiUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.inventory.GuiContainer;
@@ -146,10 +146,11 @@ public class InventoryUtil {
 
     // This is the final click slot, act as a valve
     public static void clickSlot(int index, int button, ClickType type) {
-        if (GuiUtils.getCurrentScreen() instanceof GuiContainerCreative) {
-            Container currentContainer = getCurrentContainer();
-            currentContainer.slotClick(index, button, type, getClientPlayer());
-            currentContainer.detectAndSendChanges();
+        Container container = getCurrentContainer();
+        if (container instanceof ClientOnlyContainer) return;
+        if (container instanceof GuiContainerCreative.ContainerCreative) {
+            container.slotClick(index, button, type, getClientPlayer());
+            container.detectAndSendChanges();
         } else {
             getController().windowClick(getWindowID(), index, button, type, getClientPlayer());
         }

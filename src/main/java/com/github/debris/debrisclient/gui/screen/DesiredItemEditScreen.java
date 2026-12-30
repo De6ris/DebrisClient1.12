@@ -238,7 +238,7 @@ public class DesiredItemEditScreen extends GuiContainer {
         }
     }
 
-    private static class SelectionContainer extends Container {
+    private static class SelectionContainer extends Container implements ClientOnlyContainer {
         SelectionContainer(InventoryPlayer inventory) {
             for (int i = 0; i < DesiredItem.CAPACITY; i++) {
                 this.addSlotToContainer(new SlotItemHandler(DesiredItem.templates(), i, 8 + i % 9 * 18, 18 + i / 9 * 18));
