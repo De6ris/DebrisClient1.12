@@ -3,6 +3,7 @@ package com.github.debris.debrisclient.feat;
 import com.github.debris.debrisclient.ModReference;
 import com.github.debris.debrisclient.config.DCConfig;
 import com.github.debris.debrisclient.unsafe.mod.*;
+import com.github.debris.debrisclient.util.AccessorUtil;
 import com.github.debris.debrisclient.util.EntityType;
 import com.github.debris.debrisclient.util.IdentifierFilter;
 import fi.dy.masa.malilib.config.options.ConfigBoolean;
@@ -23,6 +24,8 @@ public class EntityGlowing {
 
     private static IdentifierFilter ListFilter = IdentifierFilter.compile(DCConfig.GlowEntityList.getStrings());
 
+    private static final ResourceLocation PROFESSION_LIBRARIAN = new ResourceLocation("minecraft", "librarian");
+
     public static void onListChange(ConfigStringList list) {
         ListFilter = IdentifierFilter.compile(list.getStrings());
     }
@@ -39,13 +42,18 @@ public class EntityGlowing {
         return ListFilter.matches(type);
     }
 
-    @SuppressWarnings("RedundantIfStatement")
     private static boolean isLibrarian(Entity entity) {
         if (entity instanceof EntityVillager) {
             EntityVillager entityVillager = (EntityVillager) entity;
             VillagerRegistry.VillagerProfession profession = entityVillager.getProfessionForge();
-            String path = profession.getSkin().getPath();
-            if (path.contains("librarian")) return true;
+            if (!PROFESSION_LIBRARIAN.equals(profession.getRegistryName())) return false;
+
+            Entity serverEntity = DataSync.getServerEntity(entity);
+            if (serverEntity != null) {
+                if (AccessorUtil.getCareerId(((EntityVillager) serverEntity)) == 1) return true;// only librarian
+            }
+
+            return true;// also cartographer
         }
         return false;
     }

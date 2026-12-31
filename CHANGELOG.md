@@ -13,25 +13,32 @@
 
 ## 1.1.12
 
+### 改进
+
 * 修复了forge模组菜单中无法进入本模组配置菜单的bug
 * 适配`Advanced XRay Prism`, 弃用原作
-* 移除`XRay自动取色`
 * 输入法修复仅在java8启用
-* `快速路径点`不再为指路石添加按钮, 因为xaero已集成该功能
-* 移除了`附魔规划`的快捷键, 请使用`/dcenchantplan`
-* 移除了`打开物品栏配置`的快捷键, 请通过`D,M`导航进入
 * 现在物品白名单选择屏幕中也可使用右键
-* 为以下模组的群系添加了翻译名:
-    * betterendforge
-    * mindpalaces
-    * netherapi
-    * srpmixins
-    * suikecherry
-* 重做了原版群系的翻译
 * 物品过滤配置支持黑白名单和nbt匹配了
 * 为附魔台上的物品tooltip添加了最大附魔能力
 * 整理物品栏现在能识别`debrisbundles`的收纳袋了
 * 现在`剔除坐骑渲染`只会在第一人称生效
+* 现在单机游戏能区分图书管理员和制图师了
+* 重做了原版群系的翻译
+* 为以下模组的群系添加了翻译名:
+  * betterendforge
+  * mindpalaces
+  * netherapi
+  * srpmixins
+  * suikecherry
+
+### 移除
+
+* 移除了`XRay自动取色`
+* `快速路径点`不再为指路石添加按钮, 因为xaero已集成该功能
+* 移除了`附魔规划`的快捷键, 请使用`/dcenchantplan`
+* 移除了`打开物品栏配置`的快捷键, 请通过`D,M`导航进入
+
 
 ---
 
