@@ -138,7 +138,7 @@ public class DCConfig extends ConfigHandlerImpl {
     public static final ConfigBoolean DisablePotionCore = ofBoolean("禁用药水核心客户端效果", false);
     @RequiresMod(ModReference.ICE_AND_FIRE)
     public static final ConfigBoolean DisableSiren = ofBoolean("禁用塞壬效果", false);
-    public static final ConfigBoolean CullRidingEntity = ofBoolean("剔除坐骑渲染", false);
+    public static final ConfigBoolean CullRidingEntity = ofBoolean("剔除坐骑渲染", false, "仅在第一人称生效");
     public static final ConfigBoolean DisableSignatureWarning = ofBoolean("禁用签名警告", true, "masa系");
     @RequiresMod(value = {ModReference.MO_BENDS, ModReference.TRINKETS_AND_BAUBLES}, matchType = MatchType.ANY)
     public static final ConfigBoolean DisableInternetConnection = ofBoolean("禁用联网", true, "mobends, trinkets and baubles");

@@ -30,8 +30,12 @@ public class EntityCulling {
      * My culling
      */
     public static boolean shouldCullEntity(Entity entity) {
-        if (DCConfig.CullRidingEntity.getBooleanValue() && Minecraft.getMinecraft().player.getRidingEntity() == entity)
-            return true;
+        if (DCConfig.CullRidingEntity.getBooleanValue()) {
+            Minecraft client = Minecraft.getMinecraft();
+            if (client.gameSettings.thirdPersonView == 0 && client.player.getRidingEntity() == entity) {
+                return true;
+            }
+        }
 
         ResourceLocation type = EntityType.getType(entity);
         if (type == null) return false;
