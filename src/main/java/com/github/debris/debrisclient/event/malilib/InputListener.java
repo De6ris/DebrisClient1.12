@@ -5,6 +5,7 @@ import com.github.debris.debrisclient.config.DCConfig;
 import com.github.debris.debrisclient.config.InventoryConfig;
 import com.github.debris.debrisclient.inventory.feat.HoldInventoryMoving;
 import com.github.debris.debrisclient.inventory.feat.InventoryTweaks;
+import com.github.debris.debrisclient.inventory.feat.QuickBundle;
 import com.github.debris.debrisclient.inventory.feat.WheelMoving;
 import com.github.debris.debrisclient.inventory.section.ContainerSection;
 import com.github.debris.debrisclient.inventory.section.SectionHandler;
@@ -25,6 +26,7 @@ import java.util.stream.Stream;
 
 public class InputListener implements IKeybindProvider, IMouseInputHandler, IKeyboardInputHandler {
     public static final InputListener Instance = new InputListener();
+    private final Minecraft client = Minecraft.getMinecraft();
     private final IntSet BUTTON_UP_CANCEL_SET = new IntOpenHashSet();
 
     private InputListener() {
@@ -65,7 +67,7 @@ public class InputListener implements IKeybindProvider, IMouseInputHandler, IKey
 
     @SuppressWarnings("RedundantIfStatement")
     public boolean handleScroll(boolean up, int amount) {
-        if (Predicates.notInGuiContainer(Minecraft.getMinecraft()))
+        if (Predicates.notInGuiContainer(this.client))
             return false;// the below assuming valid environment
 
         if (WheelMoving.handleScroll(up, amount)) return true;
@@ -76,7 +78,7 @@ public class InputListener implements IKeybindProvider, IMouseInputHandler, IKey
     public boolean handleButtonDown(int eventButton) {
         if (eventButton == 0) {
 
-            if (Predicates.notInGuiContainer(Minecraft.getMinecraft()))
+            if (Predicates.notInGuiContainer(this.client))
                 return false;// the below assuming valid environment
 
             if (InventoryConfig.ModifierMoveAll.getKeybind().isKeybindHeld()) {
@@ -106,10 +108,21 @@ public class InputListener implements IKeybindProvider, IMouseInputHandler, IKey
         }
 
         if (eventButton == 1) {
+
+            if (Predicates.notInGuiContainer(this.client))
+                return false;// the below assuming valid environment
+
             if (InventoryConfig.ModifierSpreadItem.getKeybind().isKeybindHeld()) {
                 if (InventoryTweaks.trySpreading(true)) {
                     this.cancelButtonUp(eventButton);// will put down one at HandledScreen.mouseReleased if not canceled
                     return true;
+                }
+            }
+
+            if (InventoryConfig.ModifierClearBundle.getKeybind().isKeybindHeld()) {
+                if (QuickBundle.tryClearBundle()) {
+                    this.cancelButtonUp(eventButton);
+                    return true;// cancel this click
                 }
             }
         }
@@ -120,7 +133,7 @@ public class InputListener implements IKeybindProvider, IMouseInputHandler, IKey
     public boolean handleButtonUp(int eventButton) {
         if (eventButton == 0) {
 
-            if (Predicates.notInGuiContainer(Minecraft.getMinecraft()))
+            if (Predicates.notInGuiContainer(this.client))
                 return false;// the below assuming valid environment
 
             HoldInventoryMoving.stop();
@@ -138,12 +151,12 @@ public class InputListener implements IKeybindProvider, IMouseInputHandler, IKey
 
     @Override
     public void onMouseMoved() {
-        if (Predicates.notInGuiContainer(Minecraft.getMinecraft())) return;// the below assuming valid environment
+        if (Predicates.notInGuiContainer(this.client)) return;// the below assuming valid environment
 
         HoldInventoryMoving.mouseMove();
 
         if (ModReference.hasMod(ModReference.RETRO_SOPHISTICATED_BACKPACKS) && RSBackpacksAccess.isBackpackContainer(InventoryUtil.getCurrentContainer())) {
-            if (InputUtil.isCtrlDown() && InputUtil.isKeyDown(Minecraft.getMinecraft().gameSettings.keyBindDrop.getKeyCode())) {
+            if (InputUtil.isCtrlDown() && InputUtil.isKeyDown(this.client.gameSettings.keyBindDrop.getKeyCode())) {
                 InventoryUtil.getHoveredSlot().ifPresent(InventoryUtil::maybeDropStack);
             }
         }// fix: vanilla hold throwing in this gui won't work, don't know why
