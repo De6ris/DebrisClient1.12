@@ -50,7 +50,7 @@ public class EntityGlowing {
 
             Entity serverEntity = DataSync.getServerEntity(entity);
             if (serverEntity != null) {
-                if (AccessorUtil.getCareerId(((EntityVillager) serverEntity)) == 1) return true;// only librarian
+                return AccessorUtil.getCareerId(((EntityVillager) serverEntity)) == 1;// only librarian
             }
 
             return true;// also cartographer
