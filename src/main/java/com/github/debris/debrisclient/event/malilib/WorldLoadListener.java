@@ -19,7 +19,7 @@ public class WorldLoadListener implements IWorldLoadListener {
     @Override
     public void onWorldLoadPost(@Nullable WorldClient worldBefore, @Nullable WorldClient worldAfter, Minecraft mc) {
         IMBlocker.onWorldLoad();
-        DCConfig.RuneTweak.onValueChanged();
+        DCConfig.RuneOutputView.onValueChanged();
         DesiredItem.load();
     }
 }

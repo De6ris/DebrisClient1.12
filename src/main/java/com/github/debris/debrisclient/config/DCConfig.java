@@ -64,7 +64,7 @@ public class DCConfig extends ConfigHandlerImpl {
     public static final ConfigBoolean CommentSearch = ofBoolean("注释搜索", true, "对MaLiLib驱动的模组有效");
     public static final ConfigBoolean TranslationKeySearch = ofBoolean("翻译键搜索", false, "对Jei有效(未实现)");
     @RequiresMod(ModReference.FORGOTTEN_ITEMS)
-    public static final ConfigBoolean RuneTweak = ofBoolean("符文功能", false, "forgotten items: 生存模式查看符文产出");
+    public static final ConfigBoolean RuneOutputView = ofBoolean("符文产出显示", true, "forgotten items: 生存模式可用");
     @RequiresMod(ModReference.XAERO_MINI_MAP)
     public static final ConfigBoolean FastWaypoint = ofBoolean("快速路径点", false, "xaero路径点: 在村民GUI添加按钮以快速创建");
     @RequiresMod(value = {ModReference.BOUNTIFUL_BAUBLES, ModReference.QUALITY_TOOLS}, matchType = MatchType.ANY)
@@ -195,7 +195,7 @@ public class DCConfig extends ConfigHandlerImpl {
                 PinYinSearch,
                 CommentSearch,
                 TranslationKeySearch,
-                RuneTweak,
+                RuneOutputView,
                 FastWaypoint,
                 AutoReforging,
                 ReforgingLevel,

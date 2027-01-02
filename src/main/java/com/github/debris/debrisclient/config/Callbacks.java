@@ -33,7 +33,7 @@ public class Callbacks {
 
         DCConfig.CopyTPCommand.getKeybind().setCallback((action, key) -> MiscFeat.copyTPCommand(client));
 
-        DCConfig.RuneTweak.setValueChangeCallback(configBoolean -> {
+        DCConfig.RuneOutputView.setValueChangeCallback(configBoolean -> {
             if (ModReference.hasMod(ModReference.FORGOTTEN_ITEMS)) {
                 ForgottenItemsAccess.syncRuneTweak(configBoolean.getBooleanValue());
             }
