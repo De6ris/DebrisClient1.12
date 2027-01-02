@@ -6,6 +6,7 @@ import com.github.debris.debrisclient.util.IdentifierFilter;
 import fi.dy.masa.malilib.config.options.ConfigStringList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.util.ResourceLocation;
 
 public class EntityCulling {
@@ -32,7 +33,7 @@ public class EntityCulling {
     public static boolean shouldCullEntity(Entity entity) {
         if (DCConfig.CullRidingEntity.getBooleanValue()) {
             Minecraft client = Minecraft.getMinecraft();
-            if (client.gameSettings.thirdPersonView == 0 && client.player.getRidingEntity() == entity) {
+            if (client.gameSettings.thirdPersonView == 0 && isTamedAndRiding(client, entity)) {
                 return true;
             }
         }
@@ -40,5 +41,9 @@ public class EntityCulling {
         ResourceLocation type = EntityType.getType(entity);
         if (type == null) return false;
         return ListFilter.matches(type);
+    }
+
+    private static boolean isTamedAndRiding(Minecraft client, Entity entity) {
+        return entity instanceof EntityTameable && ((EntityTameable) entity).isTamed() && client.player.getRidingEntity() == entity;
     }
 }
