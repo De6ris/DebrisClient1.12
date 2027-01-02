@@ -5,6 +5,7 @@ import com.github.debris.debrisclient.gui.button.GuiBetterButton;
 import com.github.debris.debrisclient.localization.TooltipText;
 import com.github.debris.debrisclient.util.GeographicDirection;
 import com.google.common.collect.ImmutableList;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.util.math.BlockPos;
@@ -26,14 +27,16 @@ public class WaystoneTweaks {
                 "排序");
     }
 
-    public static void renderTooltip(GuiScreen screen, int mouseX, int mouseY, BlockPos vector) {
+    public static void renderTooltip(Minecraft mc, int mouseX, int mouseY, BlockPos destination) {
+        BlockPos current = mc.player.getPosition();
+        BlockPos vector = destination.subtract(current);
         GeographicDirection direction = GeographicDirection.from(vector.getX(), vector.getZ());
         GuiUtils.drawHoveringText(
                 ImmutableList.of(TooltipText.RELATIVE_DIRECTION.formatChinese(direction.chinese())),
                 mouseX, mouseY,
-                screen.width, screen.height,
+                mc.displayWidth, mc.displayHeight,
                 300,
-                screen.mc.fontRenderer
+                mc.fontRenderer
         );
     }
 }
