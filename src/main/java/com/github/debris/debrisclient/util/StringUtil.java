@@ -179,4 +179,39 @@ public class StringUtil {
     public static String colored(boolean b, String s) {
         return b ? TextFormatting.GREEN + s : TextFormatting.RED + s;
     }
+
+    public static int naturalCompare(String s1, String s2) {
+        int i = 0, j = 0;
+        int n1 = s1.length(), n2 = s2.length();
+
+        while (i < n1 && j < n2) {
+            char c1 = s1.charAt(i);
+            char c2 = s2.charAt(j);
+
+            if (Character.isDigit(c1) && Character.isDigit(c2)) {
+                int start1 = i, start2 = j;
+                while (i < n1 && Character.isDigit(s1.charAt(i))) i++;
+                while (j < n2 && Character.isDigit(s2.charAt(j))) j++;
+                String num1 = s1.substring(start1, i);
+                String num2 = s2.substring(start2, j);
+
+                String a = num1.replaceFirst("^0+", "");
+                String b = num2.replaceFirst("^0+", "");
+                if (a.length() != b.length()) {
+                    return Integer.compare(a.length(), b.length());
+                }
+                int cmp = a.compareTo(b);
+                if (cmp != 0) return cmp;
+
+                if (num1.length() != num2.length()) {
+                    return Integer.compare(num2.length(), num1.length());
+                }
+            } else {
+                if (c1 != c2) return Character.compare(c1, c2);
+                i++;
+                j++;
+            }
+        }
+        return Integer.compare(n1 - i, n2 - j);
+    }
 }
