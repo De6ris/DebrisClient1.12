@@ -12,6 +12,7 @@
   "client": [
     "bountifulbaubles.GuiReforgerMixin",
     "craftingtweaks.ClientProviderMixin",
+    "enchantmentcontrol.EnchantmentInfoJeiPluginMixin",
     "enhancedvisuals.EVClientMixin",
     "entityculling.CullTaskMixin",
     "iceandfire.EntityEffectClientHandlerMixin",

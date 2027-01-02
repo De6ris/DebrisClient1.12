@@ -51,7 +51,7 @@ public class DCConfig extends ConfigHandlerImpl {
     public static final ConfigBoolean AnvilLevelView = ofBoolean("铁砧等级显示", true, "生存可见40级以上");
     public static final ConfigBoolean EnchantPreview = ofBoolean("附魔预览", false);
     public static final ConfigBoolean EnchantPreviewParallel = ofBoolean("附魔预览并行加速", true, "多线程执行循环");
-    public static final ConfigBoolean ExtraTooltip = ofBoolean("额外物品提示", true, "需按Shift查看,有以下功能\n附魔书成本,铁砧惩罚,附魔冲突,经验书折合");
+    public static final ConfigBoolean ExtraTooltip = ofBoolean("额外物品提示", true, "需按Shift查看,有以下功能\n附魔书成本,铁砧惩罚,附魔冲突,经验书折合\n装有EnchantmentControl时在jei中显示获取方式");
     public static final ConfigEnum<BreakingCooldownMode> BreakingCooldown = ofEnum("挖掘冷却模式", BreakingCooldownMode.NORMAL);
 
 

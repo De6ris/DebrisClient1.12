@@ -175,4 +175,8 @@ public class StringUtil {
         }
         return lines;
     }
+
+    public static String colored(boolean b, String s) {
+        return b ? TextFormatting.GREEN + s : TextFormatting.RED + s;
+    }
 }

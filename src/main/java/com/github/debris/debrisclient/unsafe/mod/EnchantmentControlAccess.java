@@ -3,9 +3,11 @@ package com.github.debris.debrisclient.unsafe.mod;
 import enchantmentcontrol.config.ConfigHandler;
 import enchantmentcontrol.config.folders.AnvilConfig.AnvilUseCostConfig;
 import enchantmentcontrol.config.folders.EnchTableConfig.ReEnchantConfig;
+import enchantmentcontrol.config.provider.BlacklistConfigProvider;
 import enchantmentcontrol.util.AnvilCostUtil;
 import enchantmentcontrol.util.EnchantmentContext;
 import enchantmentcontrol.util.ReEnchantUtil;
+import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -64,5 +66,17 @@ public class EnchantmentControlAccess {
             punishment = next;
         }
         return punishment;
+    }
+
+    public static boolean bannedByEnchantmentTable(Enchantment enchantment) {
+        return BlacklistConfigProvider.getEnchantTableEnchantsBlacklist().contains(enchantment);
+    }
+
+    public static boolean bannedByLibrarian(Enchantment enchantment) {
+        return BlacklistConfigProvider.getLibrarianEnchantsBlacklist().contains(enchantment);
+    }
+
+    public static boolean bannedByRandomLevelEnchants(Enchantment enchantment) {
+        return BlacklistConfigProvider.getRandomLevelEnchantsBlacklist().contains(enchantment);
     }
 }

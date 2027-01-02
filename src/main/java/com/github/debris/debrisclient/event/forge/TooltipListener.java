@@ -45,9 +45,7 @@ public class TooltipListener {
         List<String> toolTip = event.getToolTip();
 
         if (item == Items.ENCHANTED_BOOK) {
-            Map<Enchantment, Integer> enchantments = EnchantUtil.getEnchantments(itemStack);
-            toolTip.add(TooltipText.ENCHANTMENT_COST.formatChinese(EnchantUtil.getCost(enchantments)));
-            addConflictEnchantments(enchantments, toolTip);
+            addEnchantedBookTooltip(itemStack, toolTip);
         }
 
         addAnvilPunishTooltip(toolTip, itemStack);
@@ -57,6 +55,20 @@ public class TooltipListener {
         addEnchantabilityTooltip(toolTip, itemStack);
     }
 
+    private static void addEnchantedBookTooltip(ItemStack itemStack, List<String> toolTip) {
+        Map<Enchantment, Integer> enchantments = EnchantUtil.getEnchantments(itemStack);
+        toolTip.add(TooltipText.ENCHANTMENT_COST.formatChinese(EnchantUtil.getCost(enchantments)));
+
+        if (enchantments.size() == 1) {
+            Enchantment enchantment = EnchantUtil.getFirstEnchantment(enchantments);
+
+            List<Enchantment> conflict = EnchantUtil.getConflicts(enchantment);
+            if (!conflict.isEmpty()) {
+                toolTip.add(TooltipText.ENCHANTMENT_CONFLICT.formatChinese(StringUtil.translateEnchantments(conflict)));
+            }
+        }
+    }
+
     private static void addAnvilPunishTooltip(List<String> toolTip, ItemStack itemStack) {
         if (ModReference.hasMod(ModReference.ENCHANTMENT_CONTROL)) return;
         int punishment = EnchantSystem.getPunishment(itemStack);
@@ -64,15 +76,6 @@ public class TooltipListener {
             int operations = EnchantSystem.getInstance().asOperation(itemStack);
             toolTip.add(TooltipText.ANVIL_PUNISHMENT.formatChinese(punishment, operations));
         }
-    }
-
-    private static void addConflictEnchantments(Map<Enchantment, Integer> enchantments, List<String> toolTip) {
-        if (enchantments.size() != 1) return;
-
-        List<Enchantment> conflict = EnchantUtil.getConflicts(EnchantUtil.getFirstEnchantment(enchantments));
-        if (conflict.isEmpty()) return;
-
-        toolTip.add(TooltipText.ENCHANTMENT_CONFLICT.formatChinese(StringUtil.translateEnchantments(conflict)));
     }
 
     @SuppressWarnings("DataFlowIssue")

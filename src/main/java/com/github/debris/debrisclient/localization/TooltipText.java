@@ -8,7 +8,12 @@ public enum TooltipText implements ITranslatable {
     ANVIL_PUNISHMENT("铁砧惩罚: %d级(%d次操作)"),
     ENCHANTMENT_CONFLICT("冲突附魔: %s"),
     EQUIVALENT_LEVEL("折合等级: %d"),
-    MAX_ENCHANTABILITY("最高附魔能力: %d");
+    MAX_ENCHANTABILITY("最高附魔能力: %d"),
+    ENCHANTMENT_OBTAINING("获取方式: %s"),
+    ENCHANTMENT_OBTAINING_ENCHANTMENT_TABLE("附魔台"),
+    ENCHANTMENT_OBTAINING_LIBRARIAN("图书管理员"),
+    ENCHANTMENT_OBTAINING_RANDOM_LEVEL_ENCHANTS("随机等级附魔"),
+    ;
 
     private final String chinese;
 
