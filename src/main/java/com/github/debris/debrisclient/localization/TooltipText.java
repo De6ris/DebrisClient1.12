@@ -13,6 +13,7 @@ public enum TooltipText implements ITranslatable {
     ENCHANTMENT_OBTAINING_ENCHANTMENT_TABLE("附魔台"),
     ENCHANTMENT_OBTAINING_LIBRARIAN("图书管理员"),
     ENCHANTMENT_OBTAINING_RANDOM_LEVEL_ENCHANTS("随机等级附魔"),
+    RELATIVE_DIRECTION("相对方向: %s"),
     ;
 
     private final String chinese;

@@ -87,6 +87,8 @@ public class DCConfig extends ConfigHandlerImpl {
     public static final ConfigBoolean RefillBaublesIgnoreNBT = ofBoolean("合成补货时忽略饰品nbt", true, "craftingtweaks;快速崩解牌");
     @RequiresMod(ModReference.SALUTATION)
     public static final ConfigBoolean SalutationClientCommandsCompat = ofBoolean("salutation兼容客户端指令", true);
+    @RequiresMod(ModReference.WAYSTONES)
+    public static final ConfigBoolean WaystonesTweak = ofBoolean("指路石功能", false, "排序,地理方向");
 
     public static final ConfigBoolean Debug = ofBoolean("调试");
     public static final ConfigInteger DebugX = ofInteger("调试X", 0, -200, 200);
@@ -207,6 +209,7 @@ public class DCConfig extends ConfigHandlerImpl {
                 XaeroTranslateBiome,
                 RefillBaublesIgnoreNBT,
                 SalutationClientCommandsCompat,
+                WaystonesTweak,
                 Debug,
                 DebugX,
                 DebugY
